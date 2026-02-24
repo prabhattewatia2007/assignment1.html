@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Event Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <h1>🎯 Smart Event Dashboard</h1>
+
+    <div class="container">
+
+      <!-- Add Event -->
+      <div class="card">
+        <h2>Add New Event</h2>
+
+        <label>Event Title</label>
+        <input type="text" id="title" placeholder="Event title">
+
+        <label>Event Date</label>
+        <input type="date" id="date">
+
+        <label>Category</label>
+        <select id="category">
+          <option>Conference</option>
+          <option>Workshop</option>
+          <option>Meeting</option>
+          <option>Other</option>
+        </select>
+
+        <label>Description</label>
+        <textarea id="description" placeholder="Event description"></textarea>
+
+        <button onclick="addEvent()">Add Event</button>
+      </div>
+
+      <!-- Events List -->
+      <div class="card">
+        <div class="card-header">
+          <h2>My Events</h2>
+          <div>
+            <button class="secondary" onclick="clearEvents()">Clear All Events</button>
+            <button class="secondary" onclick="addSample()">Add Sample Events</button>
+          </div>
+        </div>
+
+        <div id="events"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+textarea {
+  resize: none;
+  height: 80px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: #16a085;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #138d75;
+}
+
+.secondary {
+  width: auto;
+  margin-left: 5px;
+  padding: 6px 12px;
+  background: #1abc9c;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event {
+  background: #f2f7f6;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 10px;
+  position: relative;
+}
+
+.event span {
+  background: #3498db;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.event small {
+  display: block;
+  margin: 5px 0;
+  color: #555;
+}
+
+.delete {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: red;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  text-align: center;
+  line-height: 22px;
+  color: white;
+  cursor: pointer;
+}
+ const eventsDiv = document.getElementById("events");
+
+function addEvent() {
+  const title = document.getElementById("title").value;
+  const date = document.getElementById("date").value;
+  const category = document.getElementById("category").value;
+  const description = document.getElementById("description").value;
+
+  if (!title || !date) {
+    alert("Title and Date are required");
+    return;
+  }
+
+  const event = document.createElement("div");
+  event.className = "event";
+
+  event.innerHTML = `
+    <div class="delete" onclick="this.parentElement.remove()">×</div>
+    <h3>${title}</h3>
+    <small>📅 ${date}</small>
+    <span>${category}</span>
+    <p>${description}</p>
+  `;
+
+  eventsDiv.appendChild(event);
+
+  document.getElementById("title").value = "";
+  document.getElementById("date").value = "";
+  document.getElementById("description").value = "";
+}
+
+function clearEvents() {
+  eventsDiv.innerHTML = "";
+}
+
+function addSample() {
+  eventsDiv.innerHTML = `
+    <div class="event">
+      <div class="delete" onclick="this.parentElement.remove()">×</div>
+      <h3>Web Development Conference</h3>
+      <small>📅 2026-02-15</small>
+      <span>Conference</span>
+      <p>Annual conference on modern web technologies.</p>
+    </div>
+  `;
+}
